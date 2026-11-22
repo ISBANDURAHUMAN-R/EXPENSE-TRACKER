@@ -23,16 +23,16 @@ graph TD
         Menu["Interactive Menu Loop"] --> Option{"Selected Operation"}
         Option -- 1 --> AddExp["Add New Expense"]
         Option -- 2 --> ViewExp["View All Records"]
-        Option -- 3 --> CalcTotal["Calculate Cumulative Total"]
+        Option -- 3 --> CalcTotal["Calculate Cumulative<br/>Total"]
         Option -- 4 --> GroupCat["Category-wise Summary"]
     end
 
     subgraph AnalyticsEngine ["Expenditure Processing Engine"]
-        AddExp --> InputVal["Date & Amount Input Validator"]
-        InputVal --> RecordFormat["Format Tuple: Date • Category • Amount"]
-        ViewExp --> TabularFormat["Tabular Console Formatter"]
+        AddExp --> InputVal["Date & Amount<br/>Input Validator"]
+        InputVal --> RecordFormat["Record Tuple:<br/>Date • Cat • Amount"]
+        ViewExp --> TabularFormat["Tabular Console<br/>Formatter"]
         CalcTotal --> SumAggregator["Accumulator Sum Engine"]
-        GroupCat --> CatAggregator["Category Dictionary Aggregator"]
+        GroupCat --> CatAggregator["Category Dictionary<br/>Aggregator"]
     end
 
     subgraph FileStore ["Data Persistence Layer"]
