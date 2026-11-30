@@ -11,39 +11,63 @@
 ▣ Project Structure
 
 ```text
-```text
-Expense-Tracker/
-├── .github/
-│   └── workflows/
-├── assets/
-│   └── banner.png
-├── .gitignore
-├── expenses.csv
-├── LICENSE
-├── main.py
-└── README.md
-```
+*No explicit structure section.*
 ```
 
 ❖ Key Features
 
-- Add new expense records with timestamps, categories, amounts, and descriptions.
-- Tabular console display of all logged expenditures.
-- Automated calculation of cumulative spending.
-- Category-wise expense grouping and summary generation.
-- Persistent local storage using `expenses.csv`.
+*List features here.*
 
 ➵ Quick Start
 
-```bash
+*Fast start instructions.*
 
 ⬢ Technologies Used
 
-- **Language:** Python 3.8+
-- **Standard Library:** `csv`, `datetime`
-- **Storage:** Local CSV (`expenses.csv`)
+*List tech.*
 
 ➴ System Architecture
+
+```mermaid
+graph TD
+    subgraph CLI ["Console UI"]
+        Menu["Interactive<br/>Menu\\nnLoop"] --> Option{"Selected Op?"}
+        Option -- 1 --> AddExp["Add Expense"]
+        Option -- 2 --> ViewExp["View Records"]
+        Option -- 3 --> CalcTotal["Calculate Total"]
+        Option -- 4 --> GroupCat["Category Summary"]
+    end
+
+    subgraph AnalyticsEngine ["Processing Engine"]
+        AddExp --> InputVal["Date\n&\nAmount<br/>Validato\nr"]
+        InputVal --> RecordFormat["Record\nTuple:<br/>Da\nte, Cat,\nAmt"]
+        ViewExp --> TabularFormat["Tabular\nConsole<br/>\nFormatter"]
+        CalcTotal --> SumAggregator["Accumulator<br/>Sum\n\nEngine"]
+        GroupCat --> CatAggregator["Category<br/>Aggregat\n\nor"]
+    end
+
+    subgraph FileStore ["Data Persistence"]
+        RecordFormat --> CSVWriter["CSV\nAppend<br/>Strea\nm"]
+        CSVWriter --> CSV[("expenses.csv")]
+        CSV --> CSVReader["CSV Read Stream"]
+        CSVReader --> TabularFormat
+        CSVReader --> SumAggregator
+        CSVReader --> CatAggregator
+    end
+```
+
+```mermaid
+flowchart TD
+    Start["Run python main.py"] --> Menu["Show\nExpense<br/>Men\nu\nOptions"]
+    Menu --> Choice{"User Action"}
+    Choice -- Add --> Validate["Validate\nDate\n&<br/>Numeric\nAmount"]
+    Validate --> Append["Append\nRow\nto<br/>expenses.c\nsv"]
+    Choice -- View / Totals --> Read["Read\nRecords\nfrom<br/>expe\nnses.csv"]
+    Read --> Display["Print\nTable\nor<br/>Category\n\nTotals"]
+    Append --> Menu
+    Display --> Menu
+    Choice -- Exit --> End["Exit Program"]
+```
 
 ```mermaid
 graph TD
@@ -92,7 +116,7 @@ flowchart TD
 
 ▲ Installation
 
-```bash
+*Installation steps.*
 
 ※ Developer
 
